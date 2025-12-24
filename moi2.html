@@ -67,12 +67,12 @@
             }
         }
     /* phonecontainer, login container */
-    .phone-container, .login-container, .cart-container {
+    .phone-container, .login-container {
         margin-top: 30px;
         margin-left: 0px;
         text-align: center;
     }
-    .phone-container i, .login-container i, .cart-container i {
+    .phone-container i, .login-container i {
         color: rgb(213, 153, 158);
         font-size: 38px;
         transform: rotateY(180deg);
@@ -300,23 +300,6 @@
       border-radius: 5px;
       display: inline-block;
     }
-    .add-to-cart {
-      background-color: #f2b6b6;
-      width: auto;
-      color: #333;
-	  margin-left: 15px;
-	  margin-right: 15px;
-      padding: 5px;
-      border-radius: 10px;
-      text-align: center;
-      display: block;
-      text-decoration: none;
-
-    }
-    .add-to-cart:hover {
-      background-color: #e30000;
-      color: white;
-    }
     .pagination {
         display: flex;
         justify-content: center;
@@ -355,11 +338,8 @@
         border: none;
         font-size: 18px;
     }
-    .button-addtocart {
-        border: none;
-        background-color: #fff5f5;
-    }
 </style>
+<link rel="stylesheet" href="./cart.css">
 </head>
 <body>
     <div class="container-fluid">
@@ -373,7 +353,7 @@
             <!-- logo -->
             <div class="col-3 col-md-2">
                 <a href="./home.html">
-					<img src="https://img.upanh.tv/2024/10/24/Logo.png" alt="" class="float-start img-fluid" style="margin-left: 25px; height: 110px;">
+					<img src="https://img.upanh.moe/gbgbGg3G/1-png.png" alt="" class="float-start img-fluid" style="margin-left: 25px; height: 110px;">
 				</a>
             </div>
             <!-- search box -->
@@ -386,7 +366,7 @@
                 </form>
             </div>
             <!-- contact -->
-            <div class="col-md-2 col-1 d-none d-sm-block">
+            <div class="col-md-2 col-1 d-none d-md-block">
                 <div class="phone-container">
                     <i class="fa fa-phone"></i>
                     <div class="d-none d-xl-inline-block">
@@ -396,7 +376,7 @@
                 </div>
             </div>
             <!-- register/login -->
-            <div class="col-md-2 col-1 d-none d-sm-block">
+            <div class="col-md-2 col-1 d-none d-md-block">
                 <div class="login-container">
                     <a href="./register.html"><i class="fa fa-user"></i></a>
                     <div class="d-none d-xl-inline-block">
@@ -406,18 +386,38 @@
                 </div>
             </div>
             <!-- cart -->
-            <div class="col-md-2 col-1">
-				<a href="./cart.html"  style="text-decoration: none;">
-					<div class="cart-container">
-						<i class="fa fa-cart-plus"></i>
-						<p class="d-none d-xl-inline-block text-black">Giỏ hàng</p>
-					</div> 
-				</a>
-			</div>
+            <div class="col-md-2 col-1 py-3">
+                <button id="cartButton" class="btn btn-outline-dark">
+                    <div class="cart-container">
+                        <i class="fa fa-cart-plus mt-2"></i>
+                        <span id="cartCount" class="badge bg-danger position-absolute translate-middle me-5">0</span>
+                        <p class="d-none d-lg-block text-black ms-2 pt-4">Giỏ hàng</p>
+                    </div> 
+                </button>
+                <div id="cartModal" class="modal fade bgmodal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Giỏ hàng của bạn</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div id="cartItems"></div>
+                            </div>
+                            <div class="modal-footer">
+                                <div class="w-100 d-flex justify-content-between">
+                                <span class="cart-total">Tổng tiền: 0₫</span>
+                                <button id="checkoutButton">Thanh toán</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="row">
             <!-- navigation bar -->
-            <nav class="navbar navbar-expand-sm">
+            <nav class="navbar navbar-expand-md">
                 <button class="navbar-toggler ms-5 border-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
                     <span class="navbar-toggler-icon"></span>
                     <span class="text-dark d-none d-xxl-inline">Danh mục sản phẩm</span>
@@ -448,11 +448,11 @@
 							<a class="nav-link" href="./home.html#categories7">TIN TỨC & LÀM ĐẸP</a>
 						</li> 
                         <!-- mở rộng contact - login -->
-                        <li class="nav-item phone-cont d-sm-none d-block">
+                        <li class="nav-item phone-cont d-md-none d-block">
                             <i class="fa fa-phone"></i>
                             <p>+1 6506671441</p>
                         </li>
-                        <li class="nav-item login-cont d-sm-none d-block">
+                        <li class="nav-item login-cont d-md-none d-block">
                             <i class="fa fa-user"></i>
                             <div class="d-inline">
                                 <a href="./register.html">Đăng Ký
@@ -551,17 +551,14 @@
             <div class="sort-section d-none d-xl-inline">
                 <ul>
                     <li><a href="#" class="fw-bold">Sắp xếp: </a></li>
-                    <li><a href="#">Tên A > Z</a></li>
-                    <li><a href="#">Tên Z > A</a></li>
-                    <li><a href="#">Giá tăng dần</a></li>
-                    <li><a href="#">Giá giảm dần</a></li>
+                    <li><a href="#" id="sortPriceAsc">Giá tăng dần</a></li>
+                    <!-- <li><a href="./CSDpage1Giamdan.html">Giá giảm dần</a></li> -->
+                    <li><a href="#" id="sortPriceDesc">Giá giảm dần</a></li>
                 </ul>
             </div>
             <div class="sort-dropdown nav-item dropdown d-xl-none d-inline">
                 <a class="nav-link dropdown-toggle sort-button" data-bs-toggle="dropdown" href="#">Sắp xếp: </a>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="#">Tên A > Z</a></li>
-                    <li><a class="dropdown-item" href="#">Tên Z > A</a></li>
                     <li><a class="dropdown-item" href="#">Giá tăng dần</a></li>
                     <li><a class="dropdown-item" href="#">Giá giảm dần</a></li>
                 </ul>
@@ -581,7 +578,7 @@
                             <h5 class="product-title">INNISFREE</h5>
                             <p class="product-description">Son Lì Dạng Thỏi Mỏng Nhẹ Màu INNISFREE Airy Matte</p>
                             <p class="product-price">247.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart"  onclick="addToCart('Son Lì Dạng Thỏi Mỏng Nhẹ Màu INNISFREE Airy Matte', 'https://image.hsv-tech.io/600x600/bbx/common/45fcdbb5-02ef-4d92-90fe-8f0c48042279.webp', 247000)">
+                            <button class="button-addtocart"  onclick="addToCart('Son Lì Dạng Thỏi Mỏng Nhẹ Màu INNISFREE Airy Matte', 'https://image.hsv-tech.io/600x600/bbx/common/45fcdbb5-02ef-4d92-90fe-8f0c48042279.webp', 247000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -592,7 +589,7 @@
                     <!-- sản phẩm 2 -->
                     <div class="col-md-6 col-lg-3 mt-sm-5 mt-lg-3">
                         <div class="product-card">
-                            <img src="https://img.upanh.tv/2024/11/21/104552cd-aec2-4065-8c0e-7cd6d0e3dd9a.webp" class="product-img" alt="CLUB CLIO">
+                            <img src="data:image/jpeg;base64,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" class="product-img" alt="CLUB CLIO">
                             <!-- Nút trái tim yêu thích -->
                             <button type="button" class="favorite-button">
                                 <i class="fa fa-heart"></i>
@@ -600,7 +597,7 @@
                             <h5 class="product-title">CLUB CLIO</h5>
                             <p class="product-description">Son Nước Peripera Bóng Nhẹ Water Bare Tint 3.7g</p>
                             <p class="product-price">189.240<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart"  onclick="addToCart('Son Nước Peripera Bóng Nhẹ Water Bare Tint 3.7g', 'https://img.upanh.tv/2024/11/21/104552cd-aec2-4065-8c0e-7cd6d0e3dd9a.webp', 189240)">
+                            <button class="button-addtocart"  onclick="addToCart('Son Nước Peripera Bóng Nhẹ Water Bare Tint 3.7g', 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBw8SEBMQEBIQEA8WEhMVFRATFRAQEBEQFRgYFhUVFRUZKCggGBolHRMVITEhJikuLi4uFx81ODMtOCgtLisBCgoKDg0OGhAQFy0fHR0rKy4rKy0tLS4tKy8tKy0tLS0tLS0tKysrNzAtNy0rLSstLS0tLSstLS0tNy0tMCwtLf/AABEIAOEA4QMBIgACEQEDEQH/xAAbAAEAAwEBAQEAAAAAAAAAAAAABAUGAwIHAf/EAEEQAAIBAgIFCAgDBwQDAQAAAAABAgMRBSEEEjFBcQYiMjNRcrHBEyNCYYGCkaFSc7IUFTTC0eHwJGKD8UOSswf/xAAZAQEBAAMBAAAAAAAAAAAAAAAAAQIDBQT/xAAoEQEAAgIBAgYBBQEAAAAAAAAAAQIDMRESQQQhMjNR8EITIkNhcQX/2gAMAwEAAhEDEQA/APuIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAV1fT6ms4wp3s2ru6WWW+32bCxHKxBTVNJ0qzcnSprtvZL4tPyKnE8SqKlJrSqUpq2UGlO10m1qvdnuJyyjHLXgz9PS57IaRTmtlteO3i9ZnKhjWlWu6dOSvJXTaeTavb4Dk/TlpQQsN011U9aOo1bK973/AOj90zS5QerGDm7X3/0tu7SseJ54TAVL0jSn7NOC452452IVTTp3tLSqC/260b/VOLJyy6JaMGVwrT6jpRl+0Q13e8ZSWss2s9a9voiR+9dJU5RSp1EtXPW7Vfakkxyfpy0QKzDsSnOWrOnq5PNO+wsysZjgAAQAAAAAAAAAAAAAAAAAAAq6Ep69RScWlN6tlZpX39uZaFZQ6c+9LxJLOjPaBh0dIkqmkOVV2llJ81Z7o7F8D9q8nKF7XlnSTvldN5Np27Cw5P7F8/6iTV6S/KQWZlBp4LSk287emlzcrWzyP2loap3UXLV/C3dLh2byx0Tf+bLzOFXfx82Cs+aRgSlaTbvfUaVrWTWw6aVKXpkrrUcc1bPWzs0z8wTo/LT8D1pXWru/1HY/JQ4horr1506kpOlGdJKmnaFpJN3S6Tv23Gk8ndHTTSaWvbVy1bWT47SUv4mp3qP6UTtK3fmeUQsyqKOB0lzbyyp7crtucm239jv+7YU5cxyjlG6T5rds7rYS6XTl3P5pHvSFn8F4AiZeMMUvS3vzVdWtv1U73+LLspsM6z5n+iJciGN9hy0mqoQlNtJRi223ZZK+bOpQcutIcNBqJat56sLPJWk8/td/AWniOTHXqtFfmXzLSMd0p14VvT1HUUtZxu9XhZZWvdWtY+00ailGMk000mmtjTV7o+GVqPSlrRuku1tXtbsy2u9t/wBPsHJOpraDozvf1MFfLOytu4Hn8PaZ55dP/pY61isxH9LYAHpckAAAAAAAAAAAAACso9Ofel4osyto9OXfn4klnRXYAsl8/wCpkmrt/wCJHDAtn/v+pkiov/kgPWh7/wA1+ZyqbXx/qdtD3/mPzOVXfxCxtIwTovu0/wBJ70rrV3V4njBOi+7T8DppXWrurxHY/JVr+Jqd6j+km6VtX5nlEhr+Jqd6j+km6T/P5RCuNDpy7n80jppG34LwPFHpy7n8zOmk7fgvAJG3jDOs+aX6IlyU2G9Z8z/Qi5EJfYY7/wDUIz/ZISinqxrRcspOys0m7bFdr7GxI+n0IVKc4VIxnBxd4yV00S0cxwuK/ReLfD4V6ZJTmm+dqpb8vd7ltPsHIilOOg0VO+s05Z9K0m2r+/Mz2hciNBVSE3CU7OD1JycoO7W2O/ab2KSyWS7DVixzXzl7PG+KrliK1foAN7ngAAAAAAAAAAAAAU1Kt62pHsc2llfbftz/ALlyUcX6+orp9LK1nw1v7712ElnRTYXp7XsVLvX1c4wsnJ585JPjsyK9aVX9BUhKpr1mmoVU0lCNvwq6ewmYVG0oZTXMfSzW2WzLZ2EOvUupu7eUtmXnl9gziFp+0yjXUk2qV+qvdOX4td7CZT0lNtX7Xt3J8OO/cRG3rq2tt7Mtu/IkUpvnc6XtZWvHjft9xDhY8n5tqSaasobU1use9Pq6taKys4r9R45PRspZSXRybv27H/mdxij9dDNbI5at30tz3f3L2T81NpemOOk1Lwm4qVNZPVTko5WdvfsuRp6dVWkVJVHrUn0aLlGMoSstso7dh70+P+om7T62O+8M47vecsRn65q73bN33z+hWUQ/KVWr6KDVRqonLXqLnekjrytG27ItnpqcluTUVa912bbZ/YrNHk/RxtrbX7305cSwhJ6yzkubHopv4P3EJhLw2b9NazteWdnbopbeKf0L4ocMXr72ltlnueT/AMXBl8Ia8mw56T0Jd2XgdDnpHQl3X4FYKqjtjxp+KLkqFXvGi7bZQW3st/QtyQAAKAAAAAAAAAAAAAAVChL0s5ZtXkrc3x2/9luUHKXTI04uEEvTS3/hX4uJJZ4+ZniGdnelVjFp3jF68XqytN3at7rNFPWwzSqimvSx1pRajepVVm72eS9xXYhCpKo7znJ9utK5ylhdWSyc3xlK6NE283UpWK18oa2poc9a7alnfOUr7exousPoTcHq622WV46t3v4ny2todWHtTXCUjUclXUilPWcrPoyblGXuaZaz5tWWJmr6Bg9DU1o2tlHffLNLwPzEISdWNr5RTdtXtfb/AJmStAqU5w1oJRvtSSTTW5nLFtIp04Oc0pS2RW+T7OBu7PBEz1Mnyii41HKzi5zTWxpwirSyzzuU2m0q9SrrqajSy5jnOGS3WirbiFyhlVqSTc5PbzU2oq+5JbCqjhlSSupTv2OcvG+RotPm6eKnFWm0bD6ypRjOSk1rX582s5SkrO3ZJF5gtGV7LWT1V0XHNLtuth80r4TVprpTXzSZa8lqdRSfPmnb8TFdpkrM1l9R0HRnGqpNbXLO/ufkl9C4KvBdKhUjnGKqxWdkldfiRaG+HMvsOdfoS7r8Doc9I6Eu6/ArFT0+r0f8yJeFHT6vR/zIl4SAABQAAAAAAAAAAAAADOVqaekVLpPNbc9yNGZ+a/1FXivBEltxblm9IpxVWdktpUYnK2y64ZFvp3XT4lNiZ5rupiU1Z+9/Vm45E29DK6T+5hapuORPUzGPaeIj9rVYGs6nGPmcMeinVp3zWq/FErBfb+XzI+Nr1tPuvxR6J05se59+GcxqlFVIuy2fAqcRaSyy4ZFxj/WR4FJiXRNF3SwahnNJntzl9WaLkFb0rvnlvzM1pBouQfWsxptu8RH7JbzDl/qE12S8C/KLDV65fN4MvT1VcXJsOdfoS7r8DoeKvRfBla1NT6vR/wAyJeFJDq9H/MiXYAAAAAAAAAAAAAAAAAomvX1OPki9KR9fU4+SJLbj7sviHXz4lJiheYj18+JRYqea7qYdQpapueRHUyMLVNxyG6qYx7TxHpbDB/b+XzOGMr11PuvxR3wf2/l8zjjHW0+6/E9HZzY9z78M9yiXrI8CgxLomg5SdZDgZ7E+iaLuj4fUM1pBo+Qb9a+BmtIZo+QfWvgY029HiPRL6Dh3XL5vBl4UmHdcvj4Muz1Q4mXYeavRfBno81ei+DK1qaHV6P8AmRLspY9Xo/fgXQAAAAAAAAAAAAAAAAApGvX1OPki7KSUvX1OPkiS2Y+7MYl18+JQ4qXWIv18+JTYlBu7uuDt9jzX26mLUKOobnkN1MzE6TDVlq9lvur+ZtuQ/UyLj2Z/S2GDe38vmccY62n3X4nXBvb+XzOWMP1sO6/E39nN/k+/DP8AKTrIcDPYn0S95Ry9ZHgUGJp7mkrb9n1NF3R8PqGZ0g0nIPrXwM7pUWkm99/t7zRcg+tZK7b8880l9Bw3rl8fBlzVqqKu9hS4b1y+Pgywxfqns2rbmj0Rpxskc2dZaZBbb/Q81NLhqvN5p7mZ7FXK1J02leNRtpJJx1c3/iuiLXqy9FDOSee9q/h4l5Tohdp8yit8ZRclvSW8s/2uHa/pIx+h15PWvJvKHtJ/ivvJNKtzc3UXO2+62eexfEHRDUPSoWvd27bSOxmlN5W1pJx3v377Zb/saUQxtHAACsQAAAAAAAAAACiqdfU4rwRelFV66pxXgiS2Y+/+MriPXyKrTbXbd/dbt95aYn18inxG+3P4Wf1R577dTFqFNpVtd2bayze15G45E9TIxOl9O9+c7XVmrZI3PI3qJCm0zelrMI9r5fM4Y11sO6/E7YM76/y+ZxxnrYd1+JvnTnR7n34ZrlD048CixO2rne2+20veUL58SgxST1d/FWv9DTd0cGoZ3T2srNvbt3Zmj5Br1j4Gc0p3Sb99smr5mm5Br1j4GNdtub0S3uG9cvj4MnYy7Utqjms2r/Yr8Mfrl8fBlniUbwts5y7fI9Eaci/qhnMZzVDJVObUd76quo9JLt324kfSUvRU8lfPb/X+6LHGtFU/QX26zzz2arbWT7SLp2EzkqTo2pxScpxu25JNZXEHPmi6HJc67i+bDf38tpLoNaqs4dJbej8fM8fsMoyqaqlqyjSVJOV9Wd562t2rYTaGgyjTSnZz1nrP2ct6RTlyqZ6uUZZbU7R2rZ7su3d7zUmbrUU5RXYtuey8TSCEv2AAVrAAAAAAAAAAAKGt11TivBF8Z+u/X1OK8ESW3FuWWxR+vkVWmJu+aS2vatl3u4fdFlir9dIqNOe3ZbLb5Hnvt08eoVGk313e18tmzYbvkc/USMFpHTeVs9hu+RsvUSFNpm9LWYG+n8vmc8a62HdfiesC2z+Hmc8cfrafdfijfOnOj3PvwzXKJ8+JRYhe2Tt9S75RPnR4FBiD5u745I0326ODTP6ddNXs1Z2tnsfaajkG+e+BlNMa5vB+++fb2ZGo5BvnvgY1225vRLeYU/XL5vBlvp3RXeXmU+Fdevm8C3xDox768GeiNORf1QqsS20O8/0MmLoL8ufiiHiW2h3pfoJb6tfly8hCW24T2w4w/mJNfY+9Iiy9jjD+Yk6Rs+aRWKFPpfB+MTQGfl0vlfjE0BIZX7AAMmsAAAAAAAAAAAzukv19TivBGiM/pML1qnHyMbNuLcsfi0vXSKPEqrWw12IYNKc24vP37Co0rknpctii/ijTaszLoY8lYjzlknJt3e03vImXqZFEuRul3s4xS7brI1+E4YtHpqCze9+8UrMSZclZrxC8wPbP4eZyx3rafdfijtgm2fw8znjcb1Id1+JunTwx7n34ZXlE+dHgZvEqlomwxbDnNq20pNM5L6TNc3Va4mq1Zl7sOStY85YWrUbfC5reQU/WPgRqnIjTL7I/VGm5PYA9GjeTvNmNazy2Zc1JpxEtHhXXrhLwLbEOjHvrwZU4V10eEvBlpidOUoxUZKL11m1rZK7atkb405d/VCrxPpUO9L9JL/8AH/xS8iLjGj1WqcqSUnBtuDeq5Jq3NbyvlvKytj8ow1ZUakZqEotTUoZu1mnZ32MQTC2l7HGHhIkaRs+aRnaWPa1uZsdNrpJvpqW7LdbtuTXis5c30UtZylbdG23pPK9iseJSH0vlfjE0Jmpa+TVlK2e1rc3b6GlJC37AAMmsAAAAAAAAAAAi1NBg5OWab22sSgFieEL93q99Z/RH7LQb+2/hkTATheqUP9h/3P6Hn92R3yl9icBwdUuGjaLGF9W93tbPzSdEjNpu91vRIBU5naDLDYv2pfY/XoG7XfwyJoJwvVKEsPt7cvjmeXhkXtlL7IngcHVKLo+gQhLWV2/fY66RQjNastm3dt+J1BU5lWvCrdCrUj7m3JfS54loWkrZVT7yXki1BOF65UNDDtJjVqT1oc/Uz2dFW99vuda+EVamrrVmtVt5KL2prLJdvvLkDheuVRRwGCd5TqTfvsW4BWMzM7AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/2Q==', 189240)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -619,7 +616,7 @@
                             <h5 class="product-title">M.O.I</h5>
                             <p class="product-description">Son Thỏi Lì Love M.O.I Sparkling Matte Lipstick</p>
                             <p class="product-price">399.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart"  onclick="addToCart('Son Thỏi Lì Love M.O.I Sparkling Matte Lipstick', 'https://image.hsv-tech.io/600x600/bbx/common/2ae5bf22-b86c-409c-bf3d-956bc1672fe0.webp', 399000)">
+                            <button class="button-addtocart"  onclick="addToCart('Son Thỏi Lì Love M.O.I Sparkling Matte Lipstick', 'https://image.hsv-tech.io/600x600/bbx/common/2ae5bf22-b86c-409c-bf3d-956bc1672fe0.webp', 399000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -638,7 +635,7 @@
                             <h5 class="product-title">MAC</h5>
                             <p class="product-description">Son Thỏi Mac Lustre Lipstick 3G</p>
                             <p class="product-price">580.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart"  onclick="addToCart('Son Thỏi Mac Lustre Lipstick 3G', 'https://image.hsv-tech.io/600x600/bbx/products/f69bff5a-33f1-4beb-9a2f-8962212b77b1.webp', 580000)">
+                            <button class="button-addtocart"  onclick="addToCart('Son Thỏi Mac Lustre Lipstick 3G', 'https://image.hsv-tech.io/600x600/bbx/products/f69bff5a-33f1-4beb-9a2f-8962212b77b1.webp', 580000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -657,7 +654,7 @@
                             <h5 class="product-title">MAYBELLINE</h5>
                             <p class="product-description">Son Thỏi Lì Maybelline Sensational Ultimatte Lipstick</p>
                             <p class="product-price">228.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart"  onclick="addToCart('Son Thỏi Lì Maybelline Sensational Ultimatte Lipstick', 'https://image.hsv-tech.io/600x600/bbx/common/6e89756a-5f53-4799-bf80-da0358e3f852.webp', 228000)">
+                            <button class="button-addtocart"  onclick="addToCart('Son Thỏi Lì Maybelline Sensational Ultimatte Lipstick', 'https://image.hsv-tech.io/600x600/bbx/common/6e89756a-5f53-4799-bf80-da0358e3f852.webp', 228000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -676,7 +673,7 @@
                             <h5 class="product-title">THE FACE SHOP</h5>
                             <p class="product-description">Son Môi Dưỡng Ẩm Tự Nhiên THE FACE SHOP Tint Glow</p>
                             <p class="product-price">449.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart"  onclick="addToCart('Son Môi Dưỡng Ẩm Tự Nhiên THE FACE SHOP Tint Glow', 'https://image.hsv-tech.io/600x600/bbx/products/abfbeedc-6c1f-48ce-8329-1b5eee5a0817.webp', 449000)">
+                            <button class="button-addtocart"  onclick="addToCart('Son Môi Dưỡng Ẩm Tự Nhiên THE FACE SHOP Tint Glow', 'https://image.hsv-tech.io/600x600/bbx/products/abfbeedc-6c1f-48ce-8329-1b5eee5a0817.webp', 449000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -695,7 +692,7 @@
                             <h5 class="product-title">THE FACE SHOP</h5>
                             <p class="product-description">Son Thỏi Dưỡng Ẩm Thefaceshop Collagen Ampoule</p>
                             <p class="product-price">649.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Thỏi Dưỡng Ẩm Thefaceshop Collagen Ampoule', 'https://image.hsv-tech.io/600x600/bbx/products/8bcf0d43-351d-4e7a-a717-b634cd653fa1.webp', 649000)">
+                            <button class="button-addtocart" onclick="addToCart('Son Thỏi Dưỡng Ẩm Thefaceshop Collagen Ampoule', 'https://image.hsv-tech.io/600x600/bbx/products/8bcf0d43-351d-4e7a-a717-b634cd653fa1.webp', 649000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -714,7 +711,7 @@
                             <h5 class="product-title">ESPOIR</h5>
                             <p class="product-description">Son Thỏi Lì Espoir Lipstick Nowear Velvet 3.2g</p>
                             <p class="product-price">339.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Thỏi Lì Espoir Lipstick Nowear Velvet 3.2g', 'https://image.hsv-tech.io/600x600/bbx/common/98417bcd-00d5-453f-94e0-de0bb69dd06d.webp', 339000)">
+                            <button class="button-addtocart" onclick="addToCart('Son Thỏi Lì Espoir Lipstick Nowear Velvet 3.2g', 'https://image.hsv-tech.io/600x600/bbx/common/98417bcd-00d5-453f-94e0-de0bb69dd06d.webp', 339000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -733,7 +730,7 @@
                             <h5 class="product-title">BOM</h5>
                             <p class="product-description">Son Thỏi Thuần Chay BOM Mịn Lì Cloud Blur Lipstick</p>
                             <p class="product-price">196.800<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Thỏi Thuần Chay BOM Mịn Lì Cloud Blur Lipstick', 'https://image.hsv-tech.io/600x600/bbx/common/ed8f8345-43e0-4d1d-bba6-4aa4d1a0da8d.webp', 196800)">
+                            <button class="button-addtocart" onclick="addToCart('Son Thỏi Thuần Chay BOM Mịn Lì Cloud Blur Lipstick', 'https://image.hsv-tech.io/600x600/bbx/common/ed8f8345-43e0-4d1d-bba6-4aa4d1a0da8d.webp', 196800)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -752,7 +749,7 @@
                             <h5 class="product-title">ARTDECO</h5>
                             <p class="product-description">Son Môi Dạng Thỏi Artdeco High Performance Lipstick</p>
                             <p class="product-price">359.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Môi Dạng Thỏi Artdeco High Performance Lipstick', 'https://image.hsv-tech.io/600x600/bbx/common/ef99614d-8edd-46ba-bdcb-ada17c9afbe8.webp', 359000)">
+                            <button class="button-addtocart" onclick="addToCart('Son Môi Dạng Thỏi Artdeco High Performance Lipstick', 'https://image.hsv-tech.io/600x600/bbx/common/ef99614d-8edd-46ba-bdcb-ada17c9afbe8.webp', 359000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -771,7 +768,7 @@
                             <h5 class="product-title">ESPOIR</h5>
                             <p class="product-description">Son Thỏi Espoir Lipstick Nowear Shine 4.5g #1 Apricot</p>
                             <p class="product-price">339.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Thỏi Espoir Lipstick Nowear Shine 4.5g #1 Apricot', 'https://image.hsv-tech.io/600x600/bbx/common/b6711b41-a719-495f-a22f-9cb827984e06.webp', 339000)">
+                            <button class="button-addtocart" onclick="addToCart('Son Thỏi Espoir Lipstick Nowear Shine 4.5g #1 Apricot', 'https://image.hsv-tech.io/600x600/bbx/common/b6711b41-a719-495f-a22f-9cb827984e06.webp', 339000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -790,7 +787,7 @@
                             <h5 class="product-title">BLACK ROUGE</h5>
                             <p class="product-description">Son Thỏi Black Rouge Wearable Velvet Lipstick</p>
                             <p class="product-price">338.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Thỏi Black Rouge Wearable Velvet Lipstick', 'https://image.hsv-tech.io/600x600/bbx/common/2ff74bf0-6ecc-4762-a115-25e6dbf22033.webp', 338000)">
+                            <button class="button-addtocart" onclick="addToCart('Son Thỏi Black Rouge Wearable Velvet Lipstick', 'https://image.hsv-tech.io/600x600/bbx/common/2ff74bf0-6ecc-4762-a115-25e6dbf22033.webp', 338000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -809,7 +806,7 @@
                             <h5 class="product-title">BOM</h5>
                             <p class="product-description">Son Lì Mịn Bom My Lipstick Limited Edition</p>
                             <p class="product-price">348.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Lì Mịn Bom My Lipstick Limited Edition', 'https://image.hsv-tech.io/600x600/bbx/common/e2a2e936-d7be-4ea9-b3b3-1e24a0daabac.webp', 348000)">
+                            <button class="button-addtocart" onclick="addToCart('Son Lì Mịn Bom My Lipstick Limited Edition', 'https://image.hsv-tech.io/600x600/bbx/common/e2a2e936-d7be-4ea9-b3b3-1e24a0daabac.webp', 348000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -828,7 +825,7 @@
                             <h5 class="product-title">MAC</h5>
                             <p class="product-description">Son Thỏi Lì M.A.C Khóa Màu Môi Locked Kiss Lipstick</p>
                             <p class="product-price">890.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Thỏi Lì M.A.C Khóa Màu Môi Locked Kiss Lipstick', 'https://image.hsv-tech.io/600x600/bbx/common/432be54d-698c-4ac6-b00f-78483d3b56e8.webp', 890000)">
+                            <button class="button-addtocart" onclick="addToCart('Son Thỏi Lì M.A.C Khóa Màu Môi Locked Kiss Lipstick', 'https://image.hsv-tech.io/600x600/bbx/common/432be54d-698c-4ac6-b00f-78483d3b56e8.webp', 890000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -847,7 +844,7 @@
                             <h5 class="product-title">BBIA</h5>
                             <p class="product-description">Son Thỏi Nhung Mịn Bbia Ready To Wear Water Liptick</p>
                             <p class="product-price">310.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Thỏi Nhung Mịn Bbia Ready To Wear Water Liptick', 'https://image.hsv-tech.io/600x600/bbx/common/b8ce1383-7008-4502-aff1-48c7a9798554.webp', 310000)">
+                            <button class="button-addtocart" onclick="addToCart('Son Thỏi Nhung Mịn Bbia Ready To Wear Water Liptick', 'https://image.hsv-tech.io/600x600/bbx/common/b8ce1383-7008-4502-aff1-48c7a9798554.webp', 310000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -866,7 +863,7 @@
                             <h5 class="product-title">SILKYGIR</h5>
                             <p class="product-description">Son Thỏi Lì Mịn Silkygirl Omg! Powder Matte Lipcolor</p>
                             <p class="product-price">158.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Thỏi Lì Mịn Silkygirl Omg! Powder Matte Lipcolor', 'https://image.hsv-tech.io/600x600/bbx/common/6ccd1ade-06a5-4ea9-ba92-7c1f750a1c17.webp', 158000)">
+                            <button class="button-addtocart" onclick="addToCart('Son Thỏi Lì Mịn Silkygirl Omg! Powder Matte Lipcolor', 'https://image.hsv-tech.io/600x600/bbx/common/6ccd1ade-06a5-4ea9-ba92-7c1f750a1c17.webp', 158000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -885,7 +882,7 @@
                             <h5 class="product-title">M.O.I</h5>
                             <p class="product-description">Son Thỏi Bom Lì Mịn My Lipstick [Kèm hộp quà 20/10]</p>
                             <p class="product-price">310.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Thỏi Bom Lì Mịn My Lipstick [Kèm hộp quà 20/10]', 'https://image.hsv-tech.io/600x600/bbx/common/2914e379-513c-4ffe-bc00-679a8a5d3c86.webp', 310000)">
+                            <button class="button-addtocart" onclick="addToCart('Son Thỏi Bom Lì Mịn My Lipstick [Kèm hộp quà 20/10]', 'https://image.hsv-tech.io/600x600/bbx/common/2914e379-513c-4ffe-bc00-679a8a5d3c86.webp', 310000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -904,7 +901,7 @@
                             <h5 class="product-title">M.O.I</h5>
                             <p class="product-description">Set 6 Son Thỏi Cao Cấp M.O.I Mịn Mướt Môi Love Velvet</p>
                             <p class="product-price">2.394.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Set 6 Son Thỏi Cao Cấp M.O.I Mịn Mướt Môi Love Velvet', 'https://image.hsv-tech.io/600x600/bbx/common/06fc9b06-134a-4d8b-b164-bce45abc56f4.webp', 2394000)">
+                            <button class="button-addtocart" onclick="addToCart('Set 6 Son Thỏi Cao Cấp M.O.I Mịn Mướt Môi Love Velvet', 'https://image.hsv-tech.io/600x600/bbx/common/06fc9b06-134a-4d8b-b164-bce45abc56f4.webp', 2394000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -923,7 +920,7 @@
                             <h5 class="product-title">FLAWSOME</h5>
                             <p class="product-description">Son Môi Flawsome Creamy Lip Stain 2G</p>
                             <p class="product-price">180.000<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Môi Flawsome Creamy Lip Stain 2G', 'https://image.hsv-tech.io/600x600/bbx/products/a70eb21b-d7b8-4257-9c8f-80847f4bd2ae.webp', 180000)">
+                            <button class="button-addtocart" onclick="addToCart('Son Môi Flawsome Creamy Lip Stain 2G', 'https://image.hsv-tech.io/600x600/bbx/products/a70eb21b-d7b8-4257-9c8f-80847f4bd2ae.webp', 180000)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -942,7 +939,7 @@
                             <h5 class="product-title">OFÉLIA</h5>
                             <p class="product-description">Son Nhũ Bóng Thuần Chay Sugarplum MintyIce Sparkling</p>
                             <p class="product-price">195.129<sup>đ</sup></p>
-                            <button class="button-addtocart add-to-cart" onclick="addToCart('Son Nhũ Bóng Thuần Chay Sugarplum MintyIce Sparkling', 'https://image.hsv-tech.io/600x600/bbx/common/8d2b516f-81bf-4348-980f-75bf69db9f98.webp', 195129)">
+                            <button class="button-addtocart" onclick="addToCart('Son Nhũ Bóng Thuần Chay Sugarplum MintyIce Sparkling', 'https://image.hsv-tech.io/600x600/bbx/common/8d2b516f-81bf-4348-980f-75bf69db9f98.webp', 195129)">
                                 <i class="fa fa-cart-plus"></i>
                                 THÊM VÀO GIỎ HÀNG
                             </button>
@@ -1013,32 +1010,34 @@
 					<p>Chi nhánh 2: 290 Phạm Ngũ Lão, Phú Hội, TP. Huế</p>
 				</div>
 			</div>
-			<div class="col-md-6">
-				<h5 class="text-center">PHƯƠNG THỨC THANH TOÁN</h5>
-				<div class="text-center">
-					<div class="container text-center mt-3">
-						<div class="row justify-content-center mt-4">
-							<div class="col-md-12 d-flex justify-content-center payment-container">
-								<a href="https://www.visa.com.vn/vi_VN/pay-with-visa/featured-technologies/mobile-payments.html" class="payment-icon">
-									<img src="https://img.upanh.tv/2024/10/30/VISA-Logo-1976.png" alt="Visa Payment" class="img-fluid" style="max-width: 90px;">
-								</a>
-								<a href="https://developers.momo.vn/v3/vi/docs/payment/guides/payment-with-aio/" class="payment-icon">
-									<img src="https://img.upanh.tv/2024/10/30/mom.jpg" alt="MoMo Payment" class="img-fluid">
-								</a>
-								<a href="https://vivnpay.vn/blog/vnpayqr-vi-vnpay" target="_blank" class="payment-icon">
-									<img src="https://img.upanh.tv/2024/10/30/vnpay.png" alt="VNPay Payment" class="img-fluid">
-								</a>
-								<a href="https://zalopay.vn/" target="_blank" class="payment-icon">
-									<img src="https://img.upanh.tv/2024/10/30/Logo-ZaloPay-Square.jpg" alt="ZaloPay Payment" class="img-fluid">
-								</a>
-								<a href="https://ghn.vn/" target="_blank" class="payment-icon" style="margin-top: -12px">
-									<img src="https://img.upanh.tv/2024/10/30/Logo-GHN.png" alt="GHN" class="img-fluid" style="max-width: 140px;">
-								</a>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>			
+			<div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-center">PHƯƠNG THỨC THANH TOÁN</h5>
+                    <div class="text-center">
+                        <div class="container text-center mt-3">
+                            <div class="justify-content-center mt-4">
+                                <div class="d-flex justify-content-center payment-container">
+                                    <a href="https://www.visa.com.vn/vi_VN/pay-with-visa/featured-technologies/mobile-payments.html" class="payment-icon">
+                                        <img src="https://img.upanh.moe/9XkfKBZ/visa-png.png" alt="Visa Payment" class="img-fluid" style="max-width: 80px;">
+                                    </a>
+                                    <a href="https://developers.momo.vn/v3/vi/docs/payment/guides/payment-with-aio/" class="payment-icon">
+                                        <img src="https://img.upanh.moe/fVQ9NWVv/mom-jpg.jpg" alt="MoMo Payment" class="img-fluid"  style="width: 40px;">
+                                    </a>
+                                    <a href="https://vivnpay.vn/blog/vnpayqr-vi-vnpay" target="_blank" class="payment-icon">
+                                        <img src="https://img.upanh.moe/fVQ9NWVv/mom-jpg.jpg" alt="VNPay Payment" class="img-fluid"  style="width: 40px;">
+                                    </a>
+                                    <a href="https://zalopay.vn/" target="_blank" class="payment-icon">
+                                        <img src="https://img.upanh.moe/27PKf5Hx/Logo-Zalo-Pay-Square-webp.webp" alt="ZaloPay Payment" class="img-fluid" style="width: 40px;">
+                                    </a>
+                                    <a href="https://ghn.vn/" target="_blank" class="payment-icon" style="margin-top: -12px">
+                                        <img src="https://img.upanh.moe/fVQ9NWVv/mom-jpg.jpg" alt="GHN" class="img-fluid">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>	
+            </div>			
 			<div class="row">
 				<div class="text-center mt-4 border-top border-dark">
 					<p class="pt-4 pt-lg-5">© Bản quyền thuộc công ty G.N.T COSMETICS | Cung cấp bởi Sapo</p>
@@ -1046,7 +1045,7 @@
 			</div>
 		</div>
 	</section> <!--footer-->
-    <script src="./cart.js"></script>
+<script src="./js/main.js"></script> 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
 <script>
@@ -1064,5 +1063,6 @@
     });
 }
 </script>
+<script src="./script2.js"></script>
 </body>
 </html>
